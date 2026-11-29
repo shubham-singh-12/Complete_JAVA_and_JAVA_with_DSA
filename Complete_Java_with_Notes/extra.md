@@ -1,1 +1,0 @@
-float f = 10.54f;   // Correct
