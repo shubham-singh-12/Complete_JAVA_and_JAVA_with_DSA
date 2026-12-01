@@ -167,23 +167,107 @@
 // =============================================================
 // ===================== BITWISE OPERATORS =====================
 // =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte firstNumber = 2;
+//         byte secondNumber = 3;
+
+//         // Bitwise AND (&)
+//         System.out.println(firstNumber & secondNumber);     // 2
+
+//         // Bitwise OR (|)
+//         System.out.println(firstNumber | secondNumber);     // 3
+
+//         // Bitwise XOR (^)
+//         System.out.println(firstNumber ^ secondNumber);     // 1
+
+//         // Bitwise NOT (~)
+//         System.out.println(~firstNumber);                   // -3
+//         System.out.println(~secondNumber);                  // -4
+//     }
+// }
+
+
+
+// =============================================================
+// ================== BITWISE SHIFT OPERATORS ==================
+// ======================== Left Shift =========================
+// =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte byteNumber = 8;
+//         byteNumber = (byte) (byteNumber << 1);
+
+//         System.out.println(byteNumber);                 // 16
+//     }
+// }
+
+
+// ================= Why a Casting is Required =================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte byteNumber = 1;
+
+//         // ❌ ERROR: Cannot convert from int to byte
+//         byteNumber = byteNumber << 1;
+
+//         // ✅ CORRECT
+//         byteNumber = (byte) (byteNumber << 1);
+//     }
+// }
+
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte byteNumber = 5;
+
+//         // ❌ ERROR: Cannot convert from int to byte
+//         byteNumber = byteNumber * 5;
+
+//         // ✅ CORRECT
+//         byteNumber = (byte) (byteNumber * 5);
+//     }
+// }
+
+
+// ================= Proof with an int variable ================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte byteNumber = 1;
+//         byteNumber = (byte) (byteNumber << 7);          // -128
+
+
+//         int integerNumber = byteNumber << 1;
+//         System.out.println(integerNumber);              // -256
+//     }
+// }
+
+
+// =============== How far can we shift an int ? ===============
+// =========================== Code ============================
 public class operator {
     public static void main(String[] args) {
         
-        byte firstNumber = 2;
-        byte secondNumber = 3;
+        int integerNumber = 1;
+        integerNumber = integerNumber << 1;             // 2
+        System.out.println(integerNumber);              // 2
 
-        // Bitwise AND (&)
-        System.out.println(firstNumber & secondNumber);     // 2
+        integerNumber = 1;
 
-        // Bitwise OR (|)
-        System.out.println(firstNumber | secondNumber);     // 3
+        // 1073741824 (a very large position number)
+        System.out.println(integerNumber << 30);
 
-        // Bitwise XOR (^)
-        System.out.println(firstNumber ^ secondNumber);     // 1
+        // -2147483648 (smallest int, MSB = 1)
+        System.out.println(integerNumber << 31);
 
-        // Bitwise NOT (~)
-        System.out.println(~firstNumber);                   // -3
-        System.out.println(~secondNumber);                  // -4
+        // 1 (32 % 32 = 0, no shift)
+        System.out.println(integerNumber << 32);
+
+        // 2 (33 % 32 = 1)
+        System.out.println(integerNumber << 33);
     }
 }
