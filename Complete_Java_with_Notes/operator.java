@@ -27,7 +27,7 @@
 
 
 // =============================================================
-// =================== ASSIGNMENT OPERATORS ====================
+// =============== COMPOUND ASSIGNMENT OPERATORS ===============
 // ========================== Syntax ===========================
 // variable operator= value
 //             OR
@@ -192,7 +192,7 @@
 
 // =============================================================
 // ================== BITWISE SHIFT OPERATORS ==================
-// ======================== Left Shift =========================
+// ====================== Left Shift (<<) ======================
 // =========================== Code ============================
 // public class operator {
 //     public static void main(String[] args) {
@@ -249,25 +249,140 @@
 
 // =============== How far can we shift an int ? ===============
 // =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int integerNumber = 1;
+//         integerNumber = integerNumber << 1;             // 2
+//         System.out.println(integerNumber);              // 2
+
+//         integerNumber = 1;
+
+//         // 1073741824 (a very large position number)
+//         System.out.println(integerNumber << 30);
+
+//         // -2147483648 (smallest int, MSB = 1)
+//         System.out.println(integerNumber << 31);
+
+//         // 1 (32 % 32 = 0, no shift)
+//         System.out.println(integerNumber << 32);
+
+//         // 2 (33 % 32 = 1)
+//         System.out.println(integerNumber << 33);
+//     }
+// }
+
+
+// ====================== Right Shift (>>) =====================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         byte byteNumber = 8;
+//         byteNumber = (byte)(byteNumber >> 1);
+
+//         System.out.println(byteNumber);             // 4
+//     }
+// }
+
+
+// =============================================================
+// ===================== LOGICAL OPERATORS =====================
+// ======================= Syntax & Code =======================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int a = 5;
+//         int b = 10;
+//         int c = 15;
+
+//         boolean d = (a < b) && (a < c);
+//         System.out.println(d);              // true
+
+//         boolean e = (a < b) || (a < c);
+//         System.out.println(e);              // true
+//     }
+// }
+
+// ================== Short-Circuit Evaluation =================
+// =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int a = 25;
+//         int b = 10;
+//         int c = 15;
+
+//         boolean d = (a < b) && (b < c);
+
+//         // (a < b) = false, so (b < c) is NEVER evaluated (short circuit)
+//         System.out.println(d);              // false
+//     }
+// }
+
+// =================== Proof of Short Circuit ==================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int x = 5;
+//         boolean r1 = (false && (++x > 0));      // ++x is skipped
+//         System.out.println(x);                 // 5 (unchanged)
+
+//         // single & evaluates both side
+//         boolean r2 = (false & (++x > 0));
+//         System.out.println(x);                  // 6 (changed)
+//     }
+// }
+
+// =========== Bitwise & and | used with Expressions ===========
+// =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int a = 25;
+//         int b = 10;
+//         int c = 15;
+
+//         // b < c is skipped
+//         boolean x = (a < b) && (b < c);
+//         System.out.println(x);              // false
+
+//         // Both sides are evaluated
+//         boolean y = (a < b) && (b < c);
+//         System.out.println(y);              // false
+//     }
+// }
+
+// =============================================================
+// ==================== ASSIGNMENT OPERATOR ====================
+// =========================== Code ============================
+// public class operator {
+//     public static void main(String[] args) {
+        
+//         int a = 5;
+//         int b = 10;
+
+//         // == (Relational Operator)
+//         boolean c = (a == b);
+//         System.out.println(c);          // false
+
+//         // = (Assignment Operator)
+//         a = b;
+//         System.out.println(a);          // 10
+//     }
+// }
+
+// ===================== Chained Assignment ====================
+// ========================== Syntax ===========================
+// int a = b = c = 10;
+
+
+// =============================================================
+// ==================== OPERATOR PRECEDENCE ====================
+// ========================== Example ==========================
 public class operator {
     public static void main(String[] args) {
         
-        int integerNumber = 1;
-        integerNumber = integerNumber << 1;             // 2
-        System.out.println(integerNumber);              // 2
-
-        integerNumber = 1;
-
-        // 1073741824 (a very large position number)
-        System.out.println(integerNumber << 30);
-
-        // -2147483648 (smallest int, MSB = 1)
-        System.out.println(integerNumber << 31);
-
-        // 1 (32 % 32 = 0, no shift)
-        System.out.println(integerNumber << 32);
-
-        // 2 (33 % 32 = 1)
-        System.out.println(integerNumber << 33);
+        // Many Operators => Precedence decides the order
+        // int c = a * b + d - f / g << 2;
     }
 }
